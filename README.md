@@ -1,13 +1,15 @@
 ### Can Matik
 
-**Principal Systems Architect · Creator of [ValMatik](https://github.com/valmatik)**
+Developer based in Istanbul working on Rust and WebAssembly compilers for structured XML validation (W3C XSD 1.0, ISO Schematron, and XPath 2.0) in electronic invoicing.
 
-Engineering zero-dependency, memory-safe **Rust & WebAssembly** infrastructure for global regulatory electronic invoicing, W3C XSD 1.0, ISO Schematron (`queryBinding="xslt2"`), and structured financial messaging (**EN 16931, Peppol BIS 3.1, XRechnung, Factur-X / ZUGFeRD, Polish KSeF, PINT, and ISO 20022**).
+#### Projects
 
-#### Current Focus
-- **[ValMatik](https://github.com/valmatik/valmatik)** — Zero-dependency Rust 2024 & `wasm32` validation engine with a 16-byte aligned XPath 2.0 bytecode VM (`5.68×` faster than Saxon-HE 13.1 at `10.1 MiB` peak RSS), lossless `.vmt` (`VMT\x04`) binary wire transcoding, and interactive **ValMatik X-Ray** source-to-invoice diagnostics.
-- **Standards & Static Verification** — Compile-time ISO Schematron rule proving (`valmatik prove`), dual `ExactDecimal` (128-bit Base-10) / `StrictXPath20` numeric semantics (CEN EN 16931 Issue #526), and privacy-safe `CC0-1.0` synthetic conformance corpora.
-- **Developer & Agent Tooling** — Zero-JVM XML/Schematron Language Server (`LSP`) for VS Code and local Model Context Protocol (`MCP`) servers for deterministic financial verification.
+- [valmatik/valmatik](https://github.com/valmatik/valmatik): Zero-dependency Rust 2024 and WebAssembly validation engine for EN 16931 and Peppol BIS 3.0/3.1 invoices. Compiles Schematron assertions to a 16-byte bytecode VM (`376 docs/s`, `10.1 MiB` peak RSS on single-core benchmarks vs. `66 docs/s` and `257 MiB` on Saxon-HE 13.1), includes a binary `.vmt` wire format, static rule prover (`valmatik prove`), read-only X-Ray source inspector, and XML Language Server (`LSP`).
+- [cannmatik/e-invoicing-test-fixtures](https://github.com/cannmatik/e-invoicing-test-fixtures): Synthetic XML and PDF/A-3 invoice test corpus for cross-border validation testing.
+- [cannmatik/einvoice-action](https://github.com/cannmatik/einvoice-action): GitHub Action for checking e-invoices in pull requests.
 
-#### Technical Stack
-`Rust (2024)` · `WebAssembly` · `SIMD (AVX-512 / AVX2 / NEON / WASM128)` · `W3C XSD & XPath 2.0` · `ISO Schematron` · `ISO 19005-3 PDF/A-3B` · `Enterprise EDI & SAP Integration`
+#### Notes
+
+Most of my time goes into replacing JVM-heavy validation pipelines (`Saxon-HE`, `KoSIT`, `PHIVE`) with small, deterministic native and WebAssembly binaries that run offline using exact 128-bit base-10 arithmetic. I also track specification bugs in official European and Peppol Schematron releases, such as shadowed rules under ISO/IEC 19757-3 section 6.5 and CEN EN 16931 Issue #526 floating-point drift.
+
+Stack: Rust, WebAssembly, C ABI / Node-API, TypeScript, XSD, XPath 2.0, ISO Schematron.
